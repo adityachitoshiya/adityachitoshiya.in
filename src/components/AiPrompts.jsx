@@ -1,17 +1,24 @@
-import { useMemo, useRef, useState } from 'react'
-import { gsap, SplitText, useGSAP, reducedMotion } from '../lib/gsap'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { gsap, ScrollTrigger, SplitText, useGSAP, reducedMotion } from '../lib/gsap'
 import { useContent } from '../content'
 
 // A library of the prompts I use for AI social media creatives and product
-// shoots. Filter by group, tap Copy to take one.
+// shoots. Filter by group, tap Copy to take one. Shows a few at first;
+// "Show more" opens the rest.
+const FIRST = 6
 export default function AiPrompts() {
   const { aiPrompts } = useContent()
   const root = useRef(null)
   const [group, setGroup] = useState('All')
   const [copied, setCopied] = useState(-1)
+  const [open, setOpen] = useState(false)
 
   const groups = useMemo(() => ['All', ...new Set(aiPrompts.map((p) => p.category).filter(Boolean))], [aiPrompts])
-  const shown = aiPrompts.filter((p) => group === 'All' || p.category === group)
+  const inGroup = aiPrompts.filter((p) => group === 'All' || p.category === group)
+  const shown = open ? inGroup : inGroup.slice(0, FIRST)
+
+  // The page gets taller or shorter: let pinned sections below re-measure.
+  useEffect(() => { ScrollTrigger.refresh() }, [open, group])
 
   useGSAP(
     () => {
@@ -40,7 +47,7 @@ export default function AiPrompts() {
       </div>
       <div className="aiprompts__tabs" role="tablist" aria-label="Prompt groups">
         {groups.map((g) => (
-          <button key={g} role="tab" aria-selected={g === group} className={`aiprompts__tab mono${g === group ? ' is-on' : ''}`} onClick={() => setGroup(g)}>
+          <button key={g} role="tab" aria-selected={g === group} className={`aiprompts__tab mono${g === group ? ' is-on' : ''}`} onClick={() => { setGroup(g); setOpen(false) }}>
             {g}
           </button>
         ))}
@@ -57,6 +64,12 @@ export default function AiPrompts() {
           </article>
         ))}
       </div>
+      {inGroup.length > FIRST && (
+        <button className="aiprompts__more mono" aria-expanded={open}
+          onClick={() => { if (open) root.current?.scrollIntoView({ block: 'start' }); setOpen(!open) }}>
+          {open ? 'Show less' : `Show more (${inGroup.length - FIRST})`}
+        </button>
+      )}
     </section>
   )
 }
