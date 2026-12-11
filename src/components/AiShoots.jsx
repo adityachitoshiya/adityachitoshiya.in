@@ -1,11 +1,16 @@
-import { useRef } from 'react'
-import { gsap, SplitText, useGSAP, reducedMotion } from '../lib/gsap'
+import { useEffect, useRef, useState } from 'react'
+import { gsap, ScrollTrigger, SplitText, useGSAP, reducedMotion } from '../lib/gsap'
 import { useContent } from '../content'
 
-// AI-made social media creatives and product photo shoots.
+// AI-made social media creatives and product photo shoots. One row first
+// (single images only, so the row stays even); "Show more" opens the rest.
+const FIRST = 6
 export default function AiShoots() {
   const { aiShoots } = useContent()
   const root = useRef(null)
+  const [open, setOpen] = useState(false)
+  const shown = open ? aiShoots : aiShoots.filter((s) => !s.slides?.length).slice(0, FIRST)
+  useEffect(() => { ScrollTrigger.refresh() }, [open])
 
   useGSAP(
     () => {
@@ -34,7 +39,7 @@ export default function AiShoots() {
         Spec work: AI-made concept shoots and posts using well-known products. Not client work, and not affiliated with or endorsed by these brands.
       </p>
       <div className="aishoots__grid">
-        {aiShoots.map((s) => (
+        {shown.map((s) => (
           <figure className={`aishot${s.slides?.length ? ' aishot--carousel' : ''}`} key={s.img}>
             {s.slides?.length ? (
               <div className="aishot__slides" role="group" aria-label={`${s.title}, ${s.slides.length} slides, swipe`} tabIndex={0}>
@@ -54,6 +59,12 @@ export default function AiShoots() {
           </figure>
         ))}
       </div>
+      {aiShoots.length > shown.length || open ? (
+        <button className="aiprompts__more mono" aria-expanded={open}
+          onClick={() => { if (open) root.current?.scrollIntoView({ block: 'start' }); setOpen(!open) }}>
+          {open ? 'Show less' : `Show more (${aiShoots.length - shown.length})`}
+        </button>
+      ) : null}
     </section>
   )
 }
