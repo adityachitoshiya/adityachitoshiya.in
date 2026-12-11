@@ -92,6 +92,7 @@ export const sections = [
       ratio: t('Shape of the cover/video: 16:9, 9:16, 4:5, 1:1 (empty = 4:5)'),
       link: url('Link to the real work (Behance, Instagram, YouTube…, optional)'), img: image('Image or cover'),
       video: video('Preview video (short, silent loop, optional)'),
+      slides: list('Photo set (optional: 2+ images make the card cycle through them)', image('Photo')),
     }, { titleKey: 'name' }),
   },
   {

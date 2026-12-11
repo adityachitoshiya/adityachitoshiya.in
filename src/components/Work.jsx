@@ -62,6 +62,34 @@ function Preview({ src, poster, alt }) {
   return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" aria-label={alt} />
 }
 
+// Photo set: crossfades through the slides while the card is on screen.
+// Tap/click moves to the next one. Reduced motion: no auto-advance.
+function Slideshow({ slides, alt }) {
+  const ref = useRef(null)
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || reducedMotion) return
+    let t = null
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(t)
+      if (e.isIntersecting) t = setInterval(() => setI((n) => (n + 1) % slides.length), 2600)
+    }, { threshold: 0.25 })
+    io.observe(el)
+    return () => { io.disconnect(); clearInterval(t) }
+  }, [slides.length])
+  return (
+    <div ref={ref} className="card__slides" role="group" aria-label={`${alt}, ${slides.length} photos`}
+      onClick={(e) => { e.preventDefault(); setI((n) => (n + 1) % slides.length) }} data-cursor="Next">
+      {slides.map((u, n) => (
+        <img key={u} src={u} alt={`${alt}, photo ${n + 1} of ${slides.length}`} loading="lazy"
+          className={n === i ? 'is-on' : undefined} />
+      ))}
+      <span className="card__count mono">{String(i + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
+    </div>
+  )
+}
+
 function ProjectCard({ p }) {
   const Tag = p.link ? 'a' : 'article'
   const linkProps = p.link ? { href: p.link, target: '_blank', rel: 'noreferrer', 'data-cursor': 'Open' } : {}
@@ -69,7 +97,9 @@ function ProjectCard({ p }) {
   return (
     <Tag className="card" style={{ '--r': w / h, '--ar': `${w} / ${h}` }} {...linkProps}>
       <div className="card__media">
-        {p.video
+        {p.slides?.length > 1
+          ? <Slideshow slides={p.slides} alt={`${p.name} — ${p.type}`} />
+          : p.video
           ? <Preview src={p.video} poster={p.img} alt={`${p.name} — ${p.type}`} />
           : <img src={p.img} alt={`${p.name} — ${p.type}`} loading="lazy" />}
         {p.company && <span className="card__badge mono">@ {p.company}</span>}
