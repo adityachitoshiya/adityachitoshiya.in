@@ -1,7 +1,9 @@
 import crypto from 'node:crypto'
 
-// Stateless admin session: base64url(payload).hmac, signed with ADMIN_SECRET.
-// No fallback secrets: if the environment isn't configured, auth is refused.
+// Stateless admin session: base64url(payload).hmac.
+// Signed with ADMIN_SECRET when it is set. Otherwise the key is derived from
+// another high-entropy server secret (mixed with the password, so changing
+// the password signs everyone out). Never from the password alone.
 
 const TTL_SECONDS = 60 * 60 * 12
 
@@ -9,7 +11,11 @@ const b64url = (buf) => Buffer.from(buf).toString('base64url')
 
 function secret() {
   const s = process.env.ADMIN_SECRET
-  return s && s.length >= 32 ? s : null
+  if (s && s.length >= 32) return s
+  const base = process.env.CLOUDINARY_API_SECRET || process.env.MONGODB_URI
+  const pw = process.env.ADMIN_PASSWORD
+  if (!base || base.length < 20 || !pw) return null
+  return crypto.createHmac('sha256', base).update(`admin-session:${pw}`).digest('hex')
 }
 
 function sign(data, key) {
@@ -28,7 +34,7 @@ function safeEqual(a, b) {
 export function configError() {
   const pw = process.env.ADMIN_PASSWORD
   if (!pw || pw.length < 8) return 'ADMIN_PASSWORD must be set (8+ characters).'
-  if (!secret()) return 'ADMIN_SECRET must be set (32+ random characters).'
+  if (!secret()) return 'add ADMIN_SECRET, or the Cloudinary / MongoDB settings, in Vercel and redeploy.'
   return null
 }
 
