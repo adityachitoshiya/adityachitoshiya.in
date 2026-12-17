@@ -5,6 +5,7 @@
 .cl-wa { padding: 10px 18px; border-radius: 99px; background: var(--accent); color: var(--bg); font-weight: 600; font-size: 14px; }
 .cl-title { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 9vw, 110px); line-height: 0.95; margin: 28px 0 20px; overflow-wrap: anywhere; }
 .cl-title span { color: var(--accent); }
+.cl-intro { max-width: 60ch; margin: -6px 0 24px; color: var(--muted); font-size: 15px; line-height: 1.6; }
 /* Wrap, so every tab is visible on a phone without swiping. */
 .cl-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .cl-tabs button { flex: none; min-height: 40px; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line); font-size: 14px; }

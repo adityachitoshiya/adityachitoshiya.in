@@ -75,7 +75,7 @@ export default function ClientPage() {
     [clientWork],
   )
   const [only, setOnly] = useState(() => new Set((params.get('w') || '').split(',').filter(Boolean)))
-  const [cat, setCat] = useState('All')
+  const [cat, setCat] = useState('')
   const [open, setOpen] = useState(null)
   const [picked, setPicked] = useState(() => new Set())
   const [name, setName] = useState('')
@@ -93,9 +93,14 @@ export default function ClientPage() {
   const selection = all.filter((p) => only.has(p.id))
   const base = selection.length ? selection : all
   // A client's picked link only shows the tabs that have something in them.
-  const tabs = selection.length ? TABS.filter(([, key]) => base.some((p) => inTab(p, key))) : TABS
-  const tab = TABS.find(([label]) => label === cat)
-  const shown = tab ? base.filter((p) => inTab(p, tab[1])) : base
+  // There is no "All" tab, so work whose group matches no tab gets "More".
+  const filled = TABS.filter(([, key]) => base.some((p) => inTab(p, key)))
+  const loose = base.filter((p) => !TABS.some(([, key]) => inTab(p, key)))
+  const tabs = [...(selection.length ? filled : TABS), ...(loose.length ? [['More', '']] : [])]
+  // Until a tab is tapped, open the first one that has work in it.
+  const active = tabs.some(([label]) => label === cat) ? cat : (filled[0]?.[0] ?? (loose.length ? 'More' : TABS[0][0]))
+  const activeKey = TABS.find(([label]) => label === active)?.[1]
+  const shown = activeKey ? base.filter((p) => inTab(p, activeKey)) : loose
 
   const toggle = (id) => setCopied('') || setPicked((s) => {
     const next = new Set(s)
@@ -122,10 +127,15 @@ export default function ClientPage() {
 
       <h1 className="cl-title">{forName ? <>Work for <span>{forName}</span></> : <>Work <span>samples</span></>}</h1>
 
+      <p className="cl-intro">
+        I'm {profile.first}, a visual creative director from {profile.location.split(',')[0]} with 4+ years in brand
+        work. I plan, shoot, edit and design: reels, motion graphics, social campaigns, product shoots and event content.
+      </p>
+
       {tabs.length > 0 && (
         <nav className="cl-tabs" aria-label="Filter work">
-          {['All', ...tabs.map(([label]) => label)].map((c) => (
-            <button key={c} aria-pressed={c === cat} onClick={() => setCat(c)}>{c}</button>
+          {tabs.map(([c]) => (
+            <button key={c} aria-pressed={c === active} onClick={() => setCat(c)}>{c}</button>
           ))}
         </nav>
       )}
@@ -152,7 +162,7 @@ export default function ClientPage() {
       </main>
 
       {selection.length > 0 && !making && all.length > selection.length && (
-        <button className="cl-more" onClick={() => { setOnly(new Set()); setCat('All') }}>See all work</button>
+        <button className="cl-more" onClick={() => { setOnly(new Set()); setCat('') }}>See all work</button>
       )}
 
       {making && (
