@@ -570,6 +570,7 @@ export const aiPrompts = [
 
 // Work samples on client.adityachitoshiya.in. Added from /admin.
 export const clientWork = [
+  { title: 'Wedding night reel', category: 'Wedding, Reels', ratio: '9:16', img: '/client/wedding/muskan-reel.jpg', video: '/client/wedding/muskan-reel.mp4', desc: 'Cocktail, varmala and pheras scenes with music.' },
   { title: 'Ram Sita card suite', category: 'Wedding, Cards', ratio: '1:1', img: '/client/wedding/card-ram-sita.jpg' },
   { title: 'Anand Karaj invitation', category: 'Wedding, Cards', ratio: '3:4', img: '/client/wedding/card-anand-karaj.jpg' },
   { title: 'Wooden door fold-out card', category: 'Wedding, Cards', ratio: '1:1', img: '/client/wedding/card-wooden-door.jpg' },
