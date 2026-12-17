@@ -64,8 +64,59 @@ function Viewer({ item, onClose }) {
   )
 }
 
+function About({ profile, snapshot, services, experience }) {
+  return (
+    <section className="cl-about" id="about">
+      <h2 className="cl-about__title">About <span>me</span></h2>
+      <div className="cl-about__top">
+        {profile.heroImage && <img src={profile.heroImage} alt={`${profile.first} ${profile.last}`} loading="lazy" />}
+        <div>
+          <p className="cl-about__role">{profile.tagline} · {profile.location}</p>
+          <p>{profile.intro}</p>
+          <p>{profile.mission}</p>
+          {snapshot.years && <p className="cl-about__years"><strong>{snapshot.years}</strong> of brand work</p>}
+        </div>
+      </div>
+
+      {services.length > 0 && (
+        <>
+          <h3>What I can do for you</h3>
+          <ul className="cl-about__cards">
+            {services.map((s) => <li key={s.title}><strong>{s.title}</strong><p>{s.body}</p></li>)}
+          </ul>
+        </>
+      )}
+
+      {snapshot.names?.length > 0 && (
+        <>
+          <h3>Worked with</h3>
+          <ul className="cl-about__names">
+            {snapshot.names.map((n) => <li key={n}>{n}</li>)}
+          </ul>
+        </>
+      )}
+
+      {experience.length > 0 && (
+        <>
+          <h3>Experience</h3>
+          <ul className="cl-about__exp">
+            {experience.map((e) => (
+              <li key={`${e.company}-${e.year}`}><strong>{e.company}</strong><span>{e.role}</span><span>{e.year}</span></li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      <div className="cl-about__cta">
+        <a className="cl-wa" href={waLink(profile.phone, 'Hi Aditya, I saw your work samples and want to talk about a project.')} target="_blank" rel="noreferrer">Talk on WhatsApp</a>
+        <a className="cl-link" href="https://www.adityachitoshiya.in">See full portfolio ↗</a>
+      </div>
+    </section>
+  )
+}
+
 export default function ClientPage() {
-  const { clientWork = [], profile } = useContent()
+  const { clientWork = [], profile, snapshot = {}, services = [], experience = [] } = useContent()
   const params = useMemo(() => new URLSearchParams(window.location.search), [])
   const making = params.has('make')
   const forName = (params.get('for') || '').replace(/[^\p{L}\p{N} .&'-]/gu, '').slice(0, 40)
@@ -122,15 +173,11 @@ export default function ClientPage() {
     <div className={`cl${making ? ' cl--making' : ''}`}>
       <header className="cl-head">
         <a className="cl-brand" href="https://www.adityachitoshiya.in">{profile.first} {profile.last}</a>
+        <a className="cl-link" href="#about">About me</a>
         <a className="cl-wa" href={waLink(profile.phone, 'Hi Aditya, I saw your work samples.')} target="_blank" rel="noreferrer">WhatsApp</a>
       </header>
 
       <h1 className="cl-title">{forName ? <>Work for <span>{forName}</span></> : <>Work <span>samples</span></>}</h1>
-
-      <p className="cl-intro">
-        I'm {profile.first}, a visual creative director from {profile.location.split(',')[0]} with 4+ years in brand
-        work. I plan, shoot, edit and design: reels, motion graphics, social campaigns, product shoots and event content.
-      </p>
 
       {tabs.length > 0 && (
         <nav className="cl-tabs" aria-label="Filter work">
@@ -164,6 +211,8 @@ export default function ClientPage() {
       {selection.length > 0 && !making && all.length > selection.length && (
         <button className="cl-more" onClick={() => { setOnly(new Set()); setCat('') }}>See all work</button>
       )}
+
+      <About profile={profile} snapshot={snapshot} services={services} experience={experience} />
 
       {making && (
         <div className="cl-make">
