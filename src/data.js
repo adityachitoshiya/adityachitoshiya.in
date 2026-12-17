@@ -570,9 +570,11 @@ export const aiPrompts = [
 
 // Work samples on client.adityachitoshiya.in. Added from /admin.
 export const clientWork = [
+  { title: 'Ram Sita card suite', category: 'Wedding, Cards', ratio: '1:1', img: '/client/wedding/card-ram-sita.jpg' },
+  { title: 'Anand Karaj invitation', category: 'Wedding, Cards', ratio: '3:4', img: '/client/wedding/card-anand-karaj.jpg' },
+  { title: 'Wooden door fold-out card', category: 'Wedding, Cards', ratio: '1:1', img: '/client/wedding/card-wooden-door.jpg' },
+  { title: 'Burgundy and gold card suite', category: 'Wedding, Cards', ratio: '4:5', img: '/client/wedding/card-burgundy-gold.jpg' },
   { title: 'Cocktail Night invite', category: 'Wedding, Invitations', ratio: '9:16', img: '/client/wedding/cocktail.jpg', video: '/client/wedding/cocktail.mp4', desc: 'Animated digital invitation scene.' },
   { title: 'Varmala invite', category: 'Wedding, Invitations', ratio: '9:16', img: '/client/wedding/varmala.jpg', video: '/client/wedding/varmala.mp4', desc: 'Animated digital invitation scene.' },
   { title: 'Pheras invite', category: 'Wedding, Invitations', ratio: '9:16', img: '/client/wedding/pheras.jpg', video: '/client/wedding/pheras.mp4', desc: 'Animated digital invitation scene.' },
-  { title: 'Shaadi season: bridal ad', category: 'Wedding, Banners', ratio: '4:5', img: '/client/wedding/varaha-polki-bride.jpg', desc: 'Campaign creative for Varaha Jewels.' },
-  { title: 'Shaadi Collection ad', category: 'Wedding, Banners', ratio: '4:5', img: '/client/wedding/varaha-collection.jpg', desc: 'Campaign creative for Varaha Jewels.' },
 ]
