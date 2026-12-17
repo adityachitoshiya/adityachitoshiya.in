@@ -570,6 +570,7 @@ export const aiPrompts = [
 
 // Work samples on client.adityachitoshiya.in. Added from /admin.
 export const clientWork = [
+  { title: 'Your wedding invite, as a website', category: 'Wedding, Invitations', ratio: '9:16', img: '/client/wedding/saransh-phone-reel.jpg', video: '/client/wedding/saransh-phone-reel.mp4', link: 'https://wedding-u3tr.onrender.com/', desc: 'Saransh & Beena invitation website on a phone.' },
   { title: 'Venue decor reel', category: 'Wedding, Reels', ratio: '9:16', img: '/client/wedding/venue-reel.jpg', video: '/client/wedding/venue-reel.mp4', desc: 'Entrance, welcome wall, story panels and activity corners.' },
   { title: 'Welcome wall', category: 'Wedding, Venue', ratio: '4:5', img: '/client/wedding/venue-welcome.jpg' },
   { title: 'Love story panels', category: 'Wedding, Venue', ratio: '4:5', img: '/client/wedding/venue-love-story.jpg' },
