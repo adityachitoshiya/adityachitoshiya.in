@@ -75,7 +75,9 @@ export default function ClientPage() {
     [clientWork],
   )
   const [only, setOnly] = useState(() => new Set((params.get('w') || '').split(',').filter(Boolean)))
-  const [cat, setCat] = useState('')
+  // Each tab is its own page (?tab=wedding), so the phone's back button works.
+  const readTab = () => new URLSearchParams(window.location.search).get('tab') || ''
+  const [tabKey, setTabKey] = useState(readTab)
   const [open, setOpen] = useState(null)
   const [picked, setPicked] = useState(() => new Set())
   const [name, setName] = useState('')
@@ -97,10 +99,26 @@ export default function ClientPage() {
   const filled = TABS.filter(([, key]) => base.some((p) => inTab(p, key)))
   const loose = base.filter((p) => !TABS.some(([, key]) => inTab(p, key)))
   const tabs = [...(selection.length ? filled : TABS), ...(loose.length ? [['More', '']] : [])]
-  // Until a tab is tapped, open the first one that has work in it.
-  const active = tabs.some(([label]) => label === cat) ? cat : (filled[0]?.[0] ?? (loose.length ? 'More' : TABS[0][0]))
-  const activeKey = TABS.find(([label]) => label === active)?.[1]
-  const shown = activeKey ? base.filter((p) => inTab(p, activeKey)) : loose
+  const page = tabs.find(([label]) => slug(label) === tabKey)
+  const shown = !page ? [] : page[1] ? base.filter((p) => inTab(p, page[1])) : loose
+
+  useEffect(() => {
+    const onPop = () => setTabKey(readTab())
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  const go = (key) => {
+    const q = new URLSearchParams(window.location.search)
+    if (key) q.set('tab', key)
+    else q.delete('tab')
+    const url = `${window.location.pathname}${q.size ? `?${q}` : ''}`
+    // "Back" from a page opened here pops history; a shared tab link replaces it.
+    if (!key && window.history.state?.tab) window.history.back()
+    else window.history[key ? 'pushState' : 'replaceState'](key ? { tab: key } : null, '', url)
+    setTabKey(key)
+    window.scrollTo(0, 0)
+  }
 
   const toggle = (id) => setCopied('') || setPicked((s) => {
     const next = new Set(s)
@@ -125,17 +143,23 @@ export default function ClientPage() {
         <a className="cl-wa" href={waLink(profile.phone, 'Hi Aditya, I saw your work samples.')} target="_blank" rel="noreferrer">WhatsApp</a>
       </header>
 
-      <h1 className="cl-title">{forName ? <>Work for <span>{forName}</span></> : <>Work <span>samples</span></>}</h1>
-
-      {tabs.length > 0 && (
-        <nav className="cl-tabs" aria-label="Filter work">
-          {tabs.map(([c]) => (
-            <button key={c} aria-pressed={c === active} onClick={() => setCat(c)}>{c}</button>
-          ))}
-        </nav>
+      {page ? (
+        <>
+          <button className="cl-back" onClick={() => go('')}>← Back</button>
+          <h1 className="cl-title">{page[0]}</h1>
+        </>
+      ) : (
+        <>
+          <h1 className="cl-title">{forName ? <>Work for <span>{forName}</span></> : <>Work <span>samples</span></>}</h1>
+          <nav className="cl-tabs" aria-label="Kinds of work">
+            {tabs.map(([label]) => (
+              <button key={label} onClick={() => go(slug(label))}>{label}</button>
+            ))}
+          </nav>
+        </>
       )}
 
-      {!shown.length && <p className="cl-empty">New work is coming soon.</p>}
+      {page && !shown.length && <p className="cl-empty">New work is coming soon.</p>}
 
       <main className="cl-grid">
         {shown.map((p) => (
@@ -157,7 +181,7 @@ export default function ClientPage() {
       </main>
 
       {selection.length > 0 && !making && all.length > selection.length && (
-        <button className="cl-more" onClick={() => { setOnly(new Set()); setCat('') }}>See all work</button>
+        <button className="cl-more" onClick={() => { setOnly(new Set()); go('') }}>See all work</button>
       )}
 
       {making && (
