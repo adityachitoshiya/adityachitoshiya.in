@@ -570,6 +570,11 @@ export const aiPrompts = [
 
 // Work samples on client.adityachitoshiya.in. Added from /admin.
 export const clientWork = [
+  { title: 'Welcome wall', category: 'Wedding, Venue', ratio: '4:5', img: '/client/wedding/venue-welcome.jpg' },
+  { title: 'Love story panels', category: 'Wedding, Venue', ratio: '4:5', img: '/client/wedding/venue-love-story.jpg' },
+  { title: 'Wedding entrance walkway', category: 'Wedding, Venue', ratio: '4:5', img: '/client/wedding/venue-entrance.jpg' },
+  { title: 'Please take one: toss cone wall', category: 'Wedding, Activity', ratio: '4:5', img: '/client/wedding/activity-take-one.jpg' },
+  { title: 'Petal bar', category: 'Wedding, Activity', ratio: '4:5', img: '/client/wedding/activity-petal-bar.jpg' },
   { title: 'Saransh & Beena invite reel', category: 'Wedding, Reels', ratio: '9:16', img: '/client/wedding/saransh-reel.jpg', video: '/client/wedding/saransh-reel.mp4', desc: 'Walk-through of the invitation website, with music.' },
   { title: 'Saransh & Beena invitation website', category: 'Wedding, Invitations', ratio: '9:16', img: '/client/wedding/saransh-invite.jpg', link: 'https://wedding-u3tr.onrender.com/', desc: 'Interactive digital invitation with countdown, functions and venue.' },
   { title: 'Wedding night reel', category: 'Wedding, Reels', ratio: '9:16', img: '/client/wedding/muskan-reel.jpg', video: '/client/wedding/muskan-reel.mp4', desc: 'Cocktail, varmala and pheras scenes with music.' },

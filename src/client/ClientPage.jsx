@@ -20,10 +20,10 @@ const inTab = (p, key) => catsOf(p).some((c) => c.toLowerCase().startsWith(key))
 // Order matters when matching: "activity cards" must not land under wedding cards.
 const WEDDING = [
   ['Wedding card design', /card/], ['Digital invitations', /invit|digital/],
-  ['Banners & hoardings', /banner|hoard|hodd/], ['Games & activity cards', /game|activit|acitiv/],
+  ['Venue design & decor', /venue|vanue|vanew|decor/], ['Banners & hoardings', /banner|hoard|hodd/], ['Games & activity cards', /game|activit|acitiv/],
   ['Reels', /reel/], ['After movies', /after/], ['Cinematic wedding highlights', /highlight|cin[ei]mat/],
 ]
-const MATCH_ORDER = [3, 1, 2, 5, 6, 4, 0]
+const MATCH_ORDER = [4, 1, 2, 3, 6, 7, 5, 0]
 function weddingSection(p) {
   const words = catsOf(p).map((c) => c.toLowerCase()).filter((c) => c !== 'wedding')
   const i = MATCH_ORDER.find((n) => words.some((c) => WEDDING[n][1].test(c)))

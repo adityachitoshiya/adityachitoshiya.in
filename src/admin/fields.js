@@ -14,7 +14,7 @@ export const sections = [
     title: 'Client work (client page)',
     list: list('Work samples', {
       title: t('Title (keep it unique: client links use it)'),
-      category: t('Tab: Wedding, Brands, Social, Events, Campaigns, Collaborations. For wedding add a section after a comma: Cards, Invitations, Banners, Games, Reels, After movies, Highlights'),
+      category: t('Tab: Wedding, Brands, Social, Events, Campaigns, Collaborations. For wedding add a section after a comma: Cards, Invitations, Venue, Banners, Games, Reels, After movies, Highlights'),
       ratio: t('Shape: 9:16, 16:9, 4:5, 1:1 (empty = 4:5)'),
       video: video('Video (optional)'),
       img: image('Image or video cover (optional for uploaded videos)'),
