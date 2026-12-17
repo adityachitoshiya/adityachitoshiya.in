@@ -16,6 +16,20 @@ const TABS = [
 ]
 const inTab = (p, key) => catsOf(p).some((c) => c.toLowerCase().startsWith(key))
 
+// Sections inside the Wedding page. An item's Group reads e.g. "Wedding, Reels".
+// Order matters when matching: "activity cards" must not land under wedding cards.
+const WEDDING = [
+  ['Wedding card design', /card/], ['Digital invitations', /invit|digital/],
+  ['Banners & hoardings', /banner|hoard|hodd/], ['Games & activity cards', /game|activit|acitiv/],
+  ['Reels', /reel/], ['After movies', /after/], ['Cinematic wedding highlights', /highlight|cin[ei]mat/],
+]
+const MATCH_ORDER = [3, 1, 2, 5, 6, 4, 0]
+function weddingSection(p) {
+  const words = catsOf(p).map((c) => c.toLowerCase()).filter((c) => c !== 'wedding')
+  const i = MATCH_ORDER.find((n) => words.some((c) => WEDDING[n][1].test(c)))
+  return i === undefined ? 'More' : WEDDING[i][0]
+}
+
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const catsOf = (p) => String(p.category || '').split(',').map((c) => c.trim()).filter(Boolean)
 
@@ -127,6 +141,23 @@ export default function ClientPage() {
     return next
   })
 
+  const card = (p) => (
+      <article className="cl-card" key={p.id}>
+        <button className="cl-media" style={{ aspectRatio: ratioOf(p.ratio) }} onClick={() => setOpen(p)} aria-label={`Open ${p.title}`}>
+          {p.video ? <Preview src={p.video} poster={coverOf(p)} /> : <img src={coverOf(p)} alt={p.title} loading="lazy" />}
+          {p.video && <span className="cl-play">▶</span>}
+          {p.slides?.length > 1 && <span className="cl-count">{p.slides.length} photos</span>}
+        </button>
+        <h2>{p.title}</h2>
+        {p.category && <p>{catsOf(p).join(' · ')}</p>}
+        {making && (
+          <label className="cl-pick">
+            <input type="checkbox" checked={picked.has(p.id)} onChange={() => toggle(p.id)} /> Add to link
+          </label>
+        )}
+      </article>
+  )
+
   const copy = () => {
     const q = new URLSearchParams()
     if (picked.size) q.set('w', [...picked].join(','))
@@ -159,26 +190,25 @@ export default function ClientPage() {
         </>
       )}
 
-      {page && !shown.length && <p className="cl-empty">New work is coming soon.</p>}
+      {page && page[0] !== 'Wedding' && !shown.length && <p className="cl-empty">New work is coming soon.</p>}
 
-      <main className="cl-grid">
-        {shown.map((p) => (
-          <article className="cl-card" key={p.id}>
-            <button className="cl-media" style={{ aspectRatio: ratioOf(p.ratio) }} onClick={() => setOpen(p)} aria-label={`Open ${p.title}`}>
-              {p.video ? <Preview src={p.video} poster={coverOf(p)} /> : <img src={coverOf(p)} alt={p.title} loading="lazy" />}
-              {p.video && <span className="cl-play">▶</span>}
-              {p.slides?.length > 1 && <span className="cl-count">{p.slides.length} photos</span>}
-            </button>
-            <h2>{p.title}</h2>
-            {p.category && <p>{catsOf(p).join(' · ')}</p>}
-            {making && (
-              <label className="cl-pick">
-                <input type="checkbox" checked={picked.has(p.id)} onChange={() => toggle(p.id)} /> Add to link
-              </label>
-            )}
-          </article>
-        ))}
-      </main>
+      {page?.[0] === 'Wedding' ? (
+        <main>
+          {[...WEDDING.map(([label]) => label), 'More'].map((label) => {
+            const items = shown.filter((p) => weddingSection(p) === label)
+            // Empty sections are listed, except in a client's picked link and "More".
+            if (!items.length && (label === 'More' || selection.length)) return null
+            return (
+              <section className="cl-sec" key={label}>
+                <h2 className="cl-sec__title">{label}</h2>
+                {items.length ? <div className="cl-grid">{items.map(card)}</div> : <p className="cl-empty">Coming soon.</p>}
+              </section>
+            )
+          })}
+        </main>
+      ) : (
+        <main className="cl-grid">{shown.map(card)}</main>
+      )}
 
       {selection.length > 0 && !making && all.length > selection.length && (
         <button className="cl-more" onClick={() => { setOnly(new Set()); go('') }}>See all work</button>
