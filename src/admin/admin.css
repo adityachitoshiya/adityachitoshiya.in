@@ -82,3 +82,22 @@
 .adm-add { display: grid; gap: 12px; justify-items: start; }
 .adm-add .adm-field { width: min(320px, 100%); }
 .adm-note { margin: 0; font-size: 14px; }
+
+/* Client work uploader */
+.up-step { margin: 22px 0 10px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.up-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.up-chips button { min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); font-size: 14px; cursor: pointer; }
+.up-chips button.is-on { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+.up-drop { display: grid; gap: 6px; place-items: center; text-align: center; padding: 36px 16px; border: 2px dashed var(--line); border-radius: 14px; background: var(--bg-2); cursor: pointer; }
+.up-drop.is-over, .up-drop:hover { border-color: var(--accent); }
+.up-drop strong { font-size: 18px; }
+.up-drop span { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.up-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.up-card { display: grid; gap: 6px; align-content: start; }
+.up-card img, .up-card video { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; border-radius: 10px; background: var(--bg-2); }
+.up-card button { min-height: 36px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; cursor: pointer; }
+@media (max-width: 700px) {
+  .adm-body { grid-template-columns: 1fr; }
+  .adm-nav { position: static; flex-direction: row; overflow-x: auto; }
+  .adm-nav button { flex: none; white-space: nowrap; }
+}

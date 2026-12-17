@@ -11,7 +11,7 @@ const list = (label, item, opts = {}) => ({ type: 'list', label, item, ...opts }
 export const sections = [
   {
     key: 'clientWork',
-    title: 'Client work (client page)',
+    title: '⬆ Upload client work',
     list: list('Work samples', {
       title: t('Title (keep it unique: client links use it)'),
       category: t('Tab: Wedding, Brands, Social, Events, Campaigns, Collaborations. For wedding add a section after a comma: Cards, Invitations, Venue, Banners, Games, Reels, After movies, Highlights'),

@@ -5,6 +5,7 @@ import {
   loginWithPasskey, passkeysSupported, removePasskey, saveContent, setToken, upload,
 } from './api'
 import { emptyOf, isField, sections } from './fields'
+import ClientUpload from './ClientUpload'
 import './admin.css'
 
 export default function Admin() {
@@ -120,6 +121,22 @@ function Editor({ onLogout }) {
     }
   }
 
+  // Used by the client uploader: change one section and save straight away.
+  const commit = async (key, value) => {
+    const next = { ...data, [key]: value }
+    setData(next)
+    setStatus('Saving…')
+    try {
+      const res = await saveContent(next)
+      setData({ ...defaultContent, ...res.data })
+      setDirty(false)
+      setStatus(`Saved ✓ ${new Date(res.updatedAt).toLocaleTimeString()}`)
+    } catch (err) {
+      setDirty(true)
+      handleError(err)
+    }
+  }
+
   if (!data) return <main className="adm adm-loading">Loading content…</main>
   const section = sections.find((s) => s.key === active) ?? sections[0]
 
@@ -145,6 +162,8 @@ function Editor({ onLogout }) {
           <h1>{active === 'security' ? 'Security' : section.title}</h1>
           {active === 'security' ? (
             <Security onError={handleError} />
+          ) : section.key === 'clientWork' ? (
+            <ClientUpload items={data.clientWork} onSave={(v) => commit('clientWork', v)} onError={handleError} />
           ) : section.list ? (
             <ListField field={section.list} value={data[section.key]} onChange={(v) => update(section.key, v)} onError={handleError} />
           ) : (

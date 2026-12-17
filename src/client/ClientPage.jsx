@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useContent } from '../content'
 import { waLink } from '../lib/whatsapp'
+import { TABS, WEDDING, catsOf, inTab, weddingSection } from './groups'
 import './client.css'
 
 // client.adityachitoshiya.in (or /client): work samples to send to clients.
@@ -8,30 +9,7 @@ import './client.css'
 //   ?make            tick items and copy a link with just those
 //   ?w=a,b&for=Name  what the client opens
 
-// Fixed tabs. An item's "Group" text is matched loosely, so "wedding",
-// "Brand" or "social media" all land in the right tab.
-const TABS = [
-  ['Wedding', 'wed'], ['Brands', 'brand'], ['Social', 'soc'],
-  ['Events', 'event'], ['Campaigns', 'camp'], ['Collaborations', 'colla'],
-]
-const inTab = (p, key) => catsOf(p).some((c) => c.toLowerCase().startsWith(key))
-
-// Sections inside the Wedding page. An item's Group reads e.g. "Wedding, Reels".
-// Order matters when matching: "activity cards" must not land under wedding cards.
-const WEDDING = [
-  ['Wedding card design', /card/], ['Digital invitations', /invit|digital/],
-  ['Venue design & decor', /venue|vanue|vanew|decor/], ['Banners & hoardings', /banner|hoard|hodd/], ['Games & activity cards', /game|activit|acitiv/],
-  ['Reels', /reel/], ['After movies', /after/], ['Cinematic wedding highlights', /highlight|cin[ei]mat/],
-]
-const MATCH_ORDER = [4, 1, 2, 3, 6, 7, 5, 0]
-function weddingSection(p) {
-  const words = catsOf(p).map((c) => c.toLowerCase()).filter((c) => c !== 'wedding')
-  const i = MATCH_ORDER.find((n) => words.some((c) => WEDDING[n][1].test(c)))
-  return i === undefined ? 'More' : WEDDING[i][0]
-}
-
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-const catsOf = (p) => String(p.category || '').split(',').map((c) => c.trim()).filter(Boolean)
 
 // A cover is optional for videos: Cloudinary returns a frame for the .jpg name.
 const coverOf = (p) =>
