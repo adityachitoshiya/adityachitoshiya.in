@@ -567,3 +567,6 @@ export const aiPrompts = [
     "prompt": "A tiny product in a vast empty single-colour frame, one soft shadow, confident minimal ad."
   }
 ]
+
+// Work samples on client.adityachitoshiya.in. Added from /admin.
+export const clientWork = []

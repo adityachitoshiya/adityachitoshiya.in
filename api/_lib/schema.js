@@ -29,6 +29,7 @@ export const shape = {
   socials: list({ handle: S, name: S, category: S, followers: S, work: S, link: URL }, 30),
   shorts: list({ title: S, note: S, company: S, src: URL, poster: URL }, 20),
   aiShoots: list({ title: S, note: S, img: URL, slides: list(URL, 12) }, 40),
+  clientWork: list({ title: S, category: S, desc: S, ratio: S, img: URL, video: URL, slides: list(URL, 12), link: URL }, 100),
   aiPrompts: list({ title: S, category: S, prompt: S }, 100),
   caseStudy: {
     client: S, title: S, role: S, years: S, brief: S,

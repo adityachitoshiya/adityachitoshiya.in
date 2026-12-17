@@ -19,6 +19,7 @@ export const defaultContent = {
   shorts: defaults.shorts,
   aiShoots: defaults.aiShoots,
   aiPrompts: defaults.aiPrompts,
+  clientWork: defaults.clientWork,
   socials: defaults.socials,
   caseStudy: defaults.caseStudy,
 }
