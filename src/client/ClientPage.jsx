@@ -8,6 +8,14 @@ import './client.css'
 //   ?make            tick items and copy a link with just those
 //   ?w=a,b&for=Name  what the client opens
 
+// Fixed tabs. An item's "Group" text is matched loosely, so "wedding",
+// "Brand" or "social media" all land in the right tab.
+const TABS = [
+  ['Wedding', 'wed'], ['Brands', 'brand'], ['Social', 'soc'],
+  ['Events', 'event'], ['Campaigns', 'camp'], ['Collaborations', 'colla'],
+]
+const inTab = (p, key) => catsOf(p).some((c) => c.toLowerCase().startsWith(key))
+
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const catsOf = (p) => String(p.category || '').split(',').map((c) => c.trim()).filter(Boolean)
 
@@ -84,8 +92,10 @@ export default function ClientPage() {
 
   const selection = all.filter((p) => only.has(p.id))
   const base = selection.length ? selection : all
-  const cats = ['All', ...new Set(base.flatMap(catsOf))]
-  const shown = base.filter((p) => cat === 'All' || catsOf(p).includes(cat))
+  // A client's picked link only shows the tabs that have something in them.
+  const tabs = selection.length ? TABS.filter(([, key]) => base.some((p) => inTab(p, key))) : TABS
+  const tab = TABS.find(([label]) => label === cat)
+  const shown = tab ? base.filter((p) => inTab(p, tab[1])) : base
 
   const toggle = (id) => setCopied('') || setPicked((s) => {
     const next = new Set(s)
@@ -112,15 +122,15 @@ export default function ClientPage() {
 
       <h1 className="cl-title">{forName ? <>Work for <span>{forName}</span></> : <>Work <span>samples</span></>}</h1>
 
-      {cats.length > 2 && (
+      {tabs.length > 0 && (
         <nav className="cl-tabs" aria-label="Filter work">
-          {cats.map((c) => (
+          {['All', ...tabs.map(([label]) => label)].map((c) => (
             <button key={c} aria-pressed={c === cat} onClick={() => setCat(c)}>{c}</button>
           ))}
         </nav>
       )}
 
-      {!all.length && <p className="cl-empty">New work is coming soon.</p>}
+      {!shown.length && <p className="cl-empty">New work is coming soon.</p>}
 
       <main className="cl-grid">
         {shown.map((p) => (
