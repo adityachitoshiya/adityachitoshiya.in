@@ -12,11 +12,11 @@ export const TABS = [
 export const WEDDING = [
   ['Wedding card design', /card/, 'Cards'], ['Digital invitations', /invit|digital/, 'Invitations'],
   ['Venue design & decor', /venue|vanue|vanew|decor/, 'Venue'], ['Banners & hoardings', /banner|hoard|hodd/, 'Banners'],
-  ['Games & activity cards', /game|activit|acitiv/, 'Games'], ['Reels', /reel/, 'Reels'],
+  ['Games & activity cards', /game|activit|acitiv/, 'Games'],
   ['After movies', /after/, 'After movies'], ['Cinematic wedding highlights', /highlight|cin[ei]mat/, 'Highlights'],
 ]
 // "activity cards" must not land under wedding cards, so Games is tried first.
-const MATCH_ORDER = [4, 1, 2, 3, 6, 7, 5, 0]
+const MATCH_ORDER = [4, 1, 2, 3, 5, 6, 0]
 
 export const catsOf = (p) => String(p.category || '').split(',').map((c) => c.trim()).filter(Boolean)
 export const inTab = (p, key) => catsOf(p).some((c) => c.toLowerCase().startsWith(key))
