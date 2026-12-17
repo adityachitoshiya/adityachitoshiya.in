@@ -570,6 +570,7 @@ export const aiPrompts = [
 
 // Work samples on client.adityachitoshiya.in. Added from /admin.
 export const clientWork = [
+  { title: 'Wedding card reel', category: 'Wedding, Invitations', ratio: '9:16', img: '/client/wedding/card-reel.jpg', video: '/client/wedding/card-reel.mp4', desc: 'Four card designs as a digital invitation reel with music.' },
   { title: 'Venue decor reel', category: 'Wedding, Reels', ratio: '9:16', img: '/client/wedding/venue-reel.jpg', video: '/client/wedding/venue-reel.mp4', desc: 'Entrance, welcome wall, story panels and activity corners.' },
   { title: 'Welcome wall', category: 'Wedding, Venue', ratio: '4:5', img: '/client/wedding/venue-welcome.jpg' },
   { title: 'Love story panels', category: 'Wedding, Venue', ratio: '4:5', img: '/client/wedding/venue-love-story.jpg' },
